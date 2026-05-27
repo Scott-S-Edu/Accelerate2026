@@ -1,0 +1,1749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Accelerate 2026 — An FCPS Department of Information Technology Conference</title>
+<meta name="description" content="Accelerate 2026. July 29–30 at Oakton High School. Accelerate impact, unlock potential." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Share+Tech+Mono&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- Tailwind CSS for layout structure -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brandBg: '#0A0A0A',
+          brandBg2: '#0F1115',
+          brandOrange: '#E07A2A',
+          brandSky: '#00AEE8',
+          brandAmber: '#ECA822',
+          brandTeal: '#007A94',
+          brandGreen: '#76B46E',
+          brandPink: '#E58FB0',
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root{
+    --bg:#0A0A0A;
+    --bg-2:#0F1115;
+    --ink:#F2F2F2;
+    --ink-dim:#9AA0A6;
+    --line:#1F2228;
+    --line-2:#2A2F38;
+    --orange:#E07A2A;
+    --sky:#00AEE8;
+    --amber:#ECA822;
+    --teal:#007A94;
+    --green:#76B46E;
+    --pink:#E58FB0;
+    --maxw:1280px;
+    --display:'Orbitron', 'Barlow Condensed', system-ui, sans-serif;
+    --mono:'Share Tech Mono', 'JetBrains Mono', ui-monospace, monospace;
+    --body:'Barlow', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { text-decoration: none; }
+
+  /* Starfield + grid behind everything */
+  .stars {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    background:
+      radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 78% 32%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 22% 72%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 65% 82%, #fff 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 88% 14%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 6% 55%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 44% 6%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 92% 64%, #fff 50%, transparent 51%);
+    opacity: .4;
+  }
+  .grid-bg {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    background-image:
+      linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at center, #000 40%, transparent 90%);
+  }
+
+  /* ---------- NAV ---------- */
+  nav.top {
+    position: sticky; top: 0; z-index: 40;
+    backdrop-filter: blur(14px);
+    background: rgba(10,10,10,.8);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    font-family: var(--display); font-weight: 700;
+    letter-spacing: .14em; font-size: 18px;
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .brand .num {
+    background: linear-gradient(90deg, var(--orange), var(--amber) 35%, var(--green) 65%, var(--sky));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  nav.top ul a {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+    display: inline-block; padding: 8px 14px;
+    border: 1px solid var(--line-2); border-radius: 999px;
+    color: var(--ink-dim);
+    transition: all .2s;
+  }
+  nav.top ul a:hover { color: var(--orange); border-color: var(--orange); background: rgba(224,122,42,.08); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    max-width: var(--maxw); margin: 0 auto;
+    z-index: 10;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .32em; text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .hero-title {
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(48px, 9vw, 130px);
+    line-height: .92; letter-spacing: .02em;
+  }
+  .hero-title .twentysix {
+    background: linear-gradient(90deg, var(--orange) 0%, var(--amber) 30%, var(--green) 60%, var(--sky) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-sub {
+    font-family: var(--display); font-weight: 500;
+    letter-spacing: .24em; text-transform: uppercase;
+  }
+  .hero-tagline {
+    font-family: var(--display); font-weight: 500;
+    font-size: clamp(22px, 3vw, 38px); letter-spacing: .04em;
+    max-width: 780px; line-height: 1.2; color: #fff;
+  }
+  .hero-tagline em {
+    font-style: normal;
+    background: linear-gradient(90deg, var(--orange), var(--amber));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  /* Countdown Terminal styling */
+  .countdown-term {
+    border: 1px solid var(--line-2);
+    background: rgba(15,17,21,.7);
+    border-radius: 6px;
+    font-family: var(--mono);
+    max-width: 880px;
+  }
+
+  /* Meta strip */
+  .meta-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    border: 1px solid var(--line-2); border-radius: 14px;
+    overflow: hidden; background: rgba(15,17,21,.6);
+    max-width: 880px;
+  }
+  .meta-strip > div {
+    padding: 20px 22px;
+    border-right: 1px solid var(--line-2);
+  }
+  .meta-strip > div:last-child { border-right: 0; }
+  .meta-label {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--ink-dim); margin-bottom: 8px;
+  }
+  .meta-val {
+    font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: .04em;
+  }
+  .meta-val .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); margin-right: 8px; vertical-align: middle; }
+
+  .btn {
+    font-family: var(--mono); font-size: 13px; letter-spacing: .2em; text-transform: uppercase;
+    padding: 14px 24px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px;
+    transition: transform .15s, box-shadow .15s, background .15s, color .15s;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--orange); color: #0A0A0A; font-weight: bold; }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(224,122,42,.4); }
+  .btn-ghost { border: 1px solid var(--line-2); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--sky); color: var(--sky); background: rgba(0, 174, 232, 0.05); }
+
+  /* Sweeping trajectory ribbon */
+  .trajectory {
+    position: absolute; right: -6%; top: -40px; width: 80%; max-width: 1200px;
+    pointer-events: none; opacity: .85; z-index: 2;
+  }
+  @media (max-width: 880px){
+    .trajectory { opacity: .25; right: -30%; top: 0; }
+    .meta-strip { grid-template-columns: 1fr; }
+    .meta-strip > div { border-right: 0; border-bottom: 1px solid var(--line-2); }
+    .meta-strip > div:last-child { border-bottom: 0; }
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section { position: relative; z-index: 10; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .28em; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 16px; display: inline-flex; align-items: center; gap: 10px;
+  }
+  .eyebrow::before {
+    content: ""; width: 24px; height: 1px; background: var(--orange);
+  }
+  h2.section-title {
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(36px, 5vw, 60px); letter-spacing: .02em; line-height: 1.05;
+    margin: 0 0 24px; max-width: 900px;
+  }
+  .lede {
+    font-size: 19px; line-height: 1.65; color: #D8D8D8; max-width: 820px;
+  }
+
+  /* ---------- TERMINAL PANEL (cut-corner card) ---------- */
+  .terminal {
+    --c: var(--sky);
+    position: relative;
+    border: 1px solid var(--line-2);
+    background: rgba(15,17,21,.55);
+    padding: 26px 28px 24px;
+    border-radius: 4px;
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .terminal:hover {
+    border-color: var(--c);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  .terminal::before {
+    content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 60%;
+    background: var(--c);
+  }
+  .terminal .term-tag {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--c); margin-bottom: 10px;
+  }
+  .terminal h3 {
+    font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: .04em;
+    margin: 0 0 10px;
+  }
+  .terminal p { color: #CFCFCF; font-size: 15.5px; line-height: 1.6; margin: 0; }
+
+  /* ---------- QUOTE ---------- */
+  .quote {
+    max-width: 980px; padding: 40px 36px;
+    border: 1px solid var(--line-2); border-radius: 6px;
+    background: linear-gradient(135deg, rgba(224,122,42,.06), rgba(0,174,232,.04));
+    position: relative;
+  }
+  .quote::before {
+    content: "“"; position: absolute; top: -32px; left: 24px;
+    font-family: var(--display); font-size: 140px; line-height: 1;
+    color: var(--orange); opacity: .4;
+  }
+  .quote blockquote {
+    margin: 0; font-family: var(--display); font-weight: 500;
+    font-size: clamp(20px, 2.4vw, 30px); line-height: 1.35; letter-spacing: .01em;
+    color: #fff;
+    position: relative; z-index: 2;
+  }
+  .quote cite {
+    display: block; margin-top: 18px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--orange); font-style: normal;
+  }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .step {
+    padding: 28px;
+    border: 1px solid var(--line-2);
+    border-radius: 6px;
+    background: rgba(15,17,21,.55);
+    position: relative;
+    overflow: hidden;
+  }
+  .step .badge {
+    width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+    font-family: var(--display); font-weight: 700; font-size: 18px;
+    border: 1px solid var(--line-2); margin-bottom: 18px;
+  }
+  .step-1 .badge { color: var(--orange); border-color: var(--orange); box-shadow: inset 0 0 0 4px rgba(224,122,42,.08); }
+  .step-2 .badge { color: var(--sky); border-color: var(--sky); box-shadow: inset 0 0 0 4px rgba(0,174,232,.08); }
+  .step-3 .badge { color: var(--green); border-color: var(--green); box-shadow: inset 0 0 0 4px rgba(118,180,110,.08); }
+  .step h4 { font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: .03em; margin: 0 0 10px; }
+  .step p { color: #CFCFCF; font-size: 15.5px; line-height: 1.6; margin: 0; }
+
+  /* ---------- PODS GRID ---------- */
+  .pod {
+    padding: 22px 22px 20px;
+    border: 1px solid var(--line-2);
+    border-radius: 6px;
+    background: rgba(15,17,21,.55);
+    position: relative;
+    transition: transform .2s, border-color .2s;
+    cursor: pointer;
+  }
+  .pod:hover { transform: translateY(-3px); }
+  .pod .bar { height: 4px; width: 48px; border-radius: 2px; margin-bottom: 18px; }
+  .pod h4 { font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: .03em; margin: 0 0 6px; }
+  .pod .anchor {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--ink-dim); margin-bottom: 14px;
+  }
+  .pod p { font-size: 14.5px; line-height: 1.55; color: #C8C8C8; margin: 0; }
+  .pod.orange .bar { background: var(--orange); } .pod.orange:hover { border-color: var(--orange); }
+  .pod.blue   .bar { background: var(--sky); }    .pod.blue:hover { border-color: var(--sky); }
+  .pod.amber  .bar { background: var(--amber); }  .pod.amber:hover { border-color: var(--amber); }
+  .pod.teal   .bar { background: var(--teal); }   .pod.teal:hover { border-color: var(--teal); }
+  .pod.green  .bar { background: var(--green); }  .pod.green:hover { border-color: var(--green); }
+  .pod.pink   .bar { background: var(--pink); }   .pod.pink:hover { border-color: var(--pink); }
+
+  /* ---------- SPEAKERS ---------- */
+  .speaker {
+    border: 1px solid var(--line-2); border-radius: 6px;
+    background: rgba(15,17,21,.55);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: border-color 0.2s;
+  }
+  .speaker:hover { border-color: var(--sky); }
+  .speaker .label {
+    background: var(--orange); color: #0A0A0A;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+    padding: 6px 14px;
+  }
+  .speaker .body { padding: 18px 20px 22px; }
+  .speaker h5 {
+    font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: .04em;
+    margin: 0 0 6px;
+  }
+  .speaker .role { font-size: 13.5px; color: #C5C5C5; line-height: 1.45; }
+  .speaker .role strong { color: #fff; font-weight: 500; }
+
+  /* ---------- AGENDA TIMELINE ---------- */
+  .day-tab {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
+    padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line-2);
+    background: transparent; color: var(--ink-dim); cursor: pointer;
+    transition: all .2s;
+  }
+  .day-tab:hover { color: var(--ink); }
+  .day-tab.active { background: var(--orange); color: #0A0A0A; border-color: var(--orange); }
+
+  .day-panel { display: none; }
+  .day-panel.active { display: block; }
+
+  .day-heading {
+    font-family: var(--display); font-weight: 600; font-size: 24px; letter-spacing: .04em;
+    margin: 0 0 6px;
+  }
+  .day-meta {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--ink-dim); margin-bottom: 26px;
+  }
+
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 1px;
+    background: linear-gradient(to bottom, var(--orange), var(--amber) 30%, var(--green) 60%, var(--sky));
+  }
+  .ev {
+    position: relative; padding: 14px 0 24px 18px;
+    display: grid; grid-template-columns: 130px 1fr auto; gap: 18px; align-items: start;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  @media (max-width: 760px){
+    .ev { grid-template-columns: 1fr; }
+    .ev .tag { justify-self: start; }
+  }
+  .ev::before {
+    content: ""; position: absolute; left: -23px; top: 18px;
+    width: 11px; height: 11px; border-radius: 50%;
+    background: #0A0A0A; border: 2px solid var(--orange);
+    z-index: 5;
+  }
+  .ev.sky::before { border-color: var(--sky); }
+  .ev.amber::before { border-color: var(--amber); }
+  .ev.green::before { border-color: var(--green); }
+  .ev.teal::before { border-color: var(--teal); }
+  .ev.pink::before { border-color: var(--pink); }
+  .ev.muted::before { border-color: var(--ink-dim); background: var(--ink-dim); }
+
+  .ev .time {
+    font-family: var(--mono); font-size: 13px; letter-spacing: .12em; color: var(--ink-dim);
+    padding-top: 3px;
+  }
+  .ev .body h6 {
+    font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: .03em;
+    margin: 0 0 4px;
+  }
+  .ev .body p { font-size: 14.5px; line-height: 1.55; color: #C8C8C8; margin: 0; }
+  .ev .tag {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-dim);
+    align-self: start;
+  }
+  .ev.orange .tag { color: var(--orange); border-color: var(--orange); }
+  .ev.sky .tag { color: var(--sky); border-color: var(--sky); }
+  .ev.amber .tag { color: var(--amber); border-color: var(--amber); }
+  .ev.green .tag { color: var(--green); border-color: var(--green); }
+  .ev.teal .tag { color: var(--teal); border-color: var(--teal); }
+  .ev.pink .tag { color: var(--pink); border-color: var(--pink); }
+
+  /* Track Filter Chips */
+  .filter-chip {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 6px 12px; border: 1px solid var(--line-2); border-radius: 999px;
+    color: var(--ink-dim); transition: all 0.2s;
+    cursor: pointer;
+  }
+  .filter-chip:hover, .filter-chip.active {
+    color: #fff; border-color: var(--sky); background: rgba(0, 174, 232, 0.15);
+  }
+
+  /* ---------- VENUE ---------- */
+  .venue-card {
+    border: 1px solid var(--line-2); border-radius: 8px; background: rgba(15,17,21,.55);
+    padding: 28px;
+  }
+  .venue-card h4 { font-family: var(--display); font-weight: 600; font-size: 24px; margin: 0 0 10px; letter-spacing: .03em; }
+  .venue-card .addr { font-family: var(--mono); font-size: 13px; color: var(--ink-dim); margin-bottom: 18px; letter-spacing: .06em; }
+  .venue-card p { color: #CFCFCF; font-size: 15px; line-height: 1.6; margin: 0 0 18px; }
+  .venue-card ul { list-style: none; padding: 0; margin: 0; }
+  .venue-card li {
+    display: flex; gap: 14px; padding: 10px 0; border-top: 1px dashed var(--line-2);
+    font-size: 14.5px;
+  }
+  .venue-card li:first-child { border-top: 0; }
+  .venue-card li b {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--orange); min-width: 120px; font-weight: 400;
+  }
+
+  /* Wayfinder styling */
+  .room-node {
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .room-node:hover {
+    fill-opacity: 0.3;
+    stroke: var(--sky);
+    stroke-width: 2px;
+  }
+
+  /* ---------- CTA BAND ---------- */
+  .cta-band {
+    padding: 64px 48px; border-radius: 14px;
+    background: radial-gradient(ellipse at top right, rgba(0,174,232,.18), transparent 60%),
+                radial-gradient(ellipse at bottom left, rgba(224,122,42,.18), transparent 55%),
+                #0E1014;
+    border: 1px solid var(--line-2);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-band::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.04), transparent);
+    pointer-events: none;
+  }
+  .cta-band h3 {
+    font-family: var(--display); font-weight: 700; font-size: clamp(28px, 4vw, 44px);
+    letter-spacing: .02em; margin: 0 0 14px;
+  }
+  .cta-band p { color: #CFCFCF; max-width: 640px; margin: 0 auto 28px; font-size: 17px; line-height: 1.55; }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    border-top: 1px solid var(--line);
+    position: relative; z-index: 10;
+  }
+  footer .lineage {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  footer .lineage span { color: #fff; }
+  footer .meta { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; color: var(--ink-dim); }
+
+  /* Scroll-reveal system */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* Orb mascot bubble & visual concierge trigger button */
+  .orb {
+    flex: 0 0 56px; width: 56px; height: 56px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #9fd8f0, #007A94 60%, #032128);
+    position: relative;
+    box-shadow: 0 0 24px rgba(0,174,232,.5);
+    animation: floatOrb 4s ease-in-out infinite, pulseGlow 2s infinite alternate;
+  }
+  .orb::before, .orb::after {
+    content: ""; position: absolute; background: var(--green); border-radius: 2px;
+  }
+  .orb::before { width: 8px; height: 4px; top: 24px; left: 16px; }
+  .orb::after { width: 8px; height: 4px; top: 24px; right: 16px; }
+
+  @keyframes floatOrb {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes pulseGlow {
+    0% { box-shadow: 0 0 15px rgba(0,174,232,.3); }
+    100% { box-shadow: 0 0 30px rgba(0,174,232,0.7); }
+  }
+
+  .orb-bubble {
+    flex: 1; position: relative; padding: 14px 18px;
+    border: 1px solid var(--sky); color: #DFEFF7;
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: .06em;
+    background: rgba(0,174,232,.06);
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    line-height: 1.55;
+  }
+
+  /* ---------- CONCIERGE CHAT PANEL ---------- */
+  .chat-panel {
+    position: fixed; bottom: 90px; right: 28px; width: 380px; max-width: calc(100vw - 56px);
+    height: 520px; background: rgba(10, 11, 14, 0.95);
+    border: 1px solid var(--sky); border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.8);
+    backdrop-filter: blur(20px);
+    z-index: 100; display: none; flex-direction: column;
+    overflow: hidden;
+  }
+  .chat-panel.open { display: flex; }
+  .chat-header {
+    background: rgba(15,17,21,0.9);
+    border-bottom: 1px solid rgba(0,174,232,0.3);
+    padding: 14px 18px;
+  }
+  .chat-messages {
+    flex: 1; overflow-y: auto; padding: 18px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .msg { max-width: 85%; padding: 10px 14px; border-radius: 8px; font-size: 14px; line-height: 1.5; }
+  .msg-system { background: rgba(224,122,42,.1); border-left: 3px solid var(--orange); margin-right: auto; }
+  .msg-user { background: var(--sky); color: #000; font-weight: 500; margin-left: auto; border-radius: 8px 8px 0px 8px; }
+  .msg-ai { background: rgba(255,255,255,0.06); border: 1px solid var(--line-2); color: #E5E7EB; margin-right: auto; border-radius: 8px 8px 8px 0px; }
+  
+  /* ---------- MODAL DIALOGS (Registration / Badge / Details) ---------- */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px); z-index: 150;
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-content {
+    background: var(--bg-2); border: 1px solid var(--line-2);
+    border-radius: 12px; width: 100%; max-width: 580px;
+    position: relative; overflow-y: auto; max-height: 90vh;
+  }
+
+  /* Badge styling */
+  .badge-card {
+    background: radial-gradient(circle at 50% 10%, rgba(224,122,42,0.15) 0%, transparent 80%), #12151B;
+    border: 1px solid var(--line-2); border-radius: 12px;
+    padding: 30px; position: relative; overflow: hidden;
+  }
+  .badge-header {
+    font-family: var(--display); font-weight: 800; letter-spacing: 0.15em; font-size: 20px;
+  }
+  .badge-hologram {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(255,255,255,0) 95%, rgba(255,255,255,0.15) 96%, rgba(255,255,255,0.1) 99%, rgba(255,255,255,0) 100%);
+    background-size: 100% 20px;
+    animation: holoScan 6s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes holoScan {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 600px; }
+  }
+
+  /* Highlight matching events in live filter state */
+  .ev.hidden-event {
+    opacity: 0.15;
+    pointer-events: none;
+    transform: scale(0.98);
+  }
+
+  /* Custom Scrollbar for sleek UI */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); }
+  ::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--sky); }
+</style>
+</head>
+<body class="relative">
+
+<div class="stars"></div>
+<div class="grid-bg"></div>
+
+<!-- NAV -->
+<nav class="top">
+  <div class="wrap max-w-[1280px] mx-auto px-6 py-4 flex items-center justify-between gap-6">
+    <a href="#" class="brand">ACCELERATE <span class="num">26</span></a>
+    <ul class="hidden md:flex gap-4 items-center justify-center flex-1">
+      <li><a href="#about">About</a></li>
+      <li><a href="#why">Why Attend</a></li>
+      <li><a href="#agenda">Agenda</a></li>
+      <li><a href="#pods">Pods</a></li>
+      <li><a href="#speakers">Speakers</a></li>
+      <li><a href="#venue">Wayfinder &amp; Venue</a></li>
+    </ul>
+    <button class="nav-cta text-black font-semibold text-xs tracking-widest uppercase bg-brandOrange py-2.5 px-5 rounded-full duration-150 hover:scale-105" onclick="openRegisterModal()">Register</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero py-16 md:py-24 px-6 md:px-12">
+  <!-- Sweeping visual line ribbons -->
+  <svg class="trajectory" viewBox="0 0 1200 700" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="rib1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#E07A2A"/>
+        <stop offset="100%" stop-color="#E07A2A" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="rib2" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ECA822"/>
+        <stop offset="100%" stop-color="#ECA822" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="rib3" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#76B46E"/>
+        <stop offset="100%" stop-color="#76B46E" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="rib4" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#007A94"/>
+        <stop offset="100%" stop-color="#007A94" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="rib5" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#00AEE8"/>
+        <stop offset="100%" stop-color="#00AEE8" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M -50 720 C 200 600, 600 480, 1250 -20" stroke="url(#rib1)" stroke-width="22" stroke-linecap="round" fill="none" opacity=".85"/>
+    <path d="M -50 740 C 220 620, 620 500, 1260 0"   stroke="url(#rib2)" stroke-width="20" stroke-linecap="round" fill="none" opacity=".8"/>
+    <path d="M -50 760 C 240 640, 640 520, 1270 20"  stroke="url(#rib3)" stroke-width="18" stroke-linecap="round" fill="none" opacity=".75"/>
+    <path d="M -50 780 C 260 660, 660 540, 1280 40"  stroke="url(#rib4)" stroke-width="16" stroke-linecap="round" fill="none" opacity=".7"/>
+    <path d="M -50 800 C 280 680, 680 560, 1290 60"  stroke="url(#rib5)" stroke-width="14" stroke-linecap="round" fill="none" opacity=".65"/>
+    <g fill="#fff">
+      <circle cx="980" cy="80"  r="1.5"/>
+      <circle cx="1090" cy="220" r="2"/>
+      <circle cx="900" cy="170" r="1"/>
+      <circle cx="1140" cy="60"  r="1"/>
+      <circle cx="1020" cy="300" r="1.5"/>
+      <circle cx="860" cy="60"  r="1"/>
+    </g>
+  </svg>
+
+  <div class="hero-eyebrow text-[#9AA0A6] uppercase tracking-[0.32em] mb-4 text-xs font-mono">An FCPS Department of Information Technology Conference</div>
+
+  <h1 class="hero-title my-4 leading-none">
+    ACCELERATE<br/>
+    <span class="twentysix">2026</span>
+  </h1>
+
+  <div class="hero-sub text-base text-[#9AA0A6] tracking-widest font-mono uppercase mb-8">
+    JULY 29–30 · OAKTON HIGH SCHOOL · VIENNA, VA
+  </div>
+
+  <!-- Terminal Live Countdown -->
+  <div class="countdown-term p-6 mb-8 max-w-[880px] border border-[#2A2F38] bg-opacity-75">
+    <div class="flex items-center justify-between mb-3 pb-3 border-b border-[#1F2228]">
+      <div class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded-full bg-red-500"></span>
+        <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+        <span class="w-3 h-3 rounded-full bg-green-500"></span>
+        <span class="text-xs text-[#9AA0A6] ml-2 font-mono uppercase tracking-wider">SYSTEM_COUNTDOWN.SH</span>
+      </div>
+      <div class="text-xs text-brandSky tracking-wider font-mono">LIVE_T_MINUS</div>
+    </div>
+    <div class="grid grid-cols-4 gap-4 text-center">
+      <div class="p-2 border border-[#1F2228] bg-black bg-opacity-40 rounded">
+        <div id="cd-days" class="text-2xl md:text-4xl font-extrabold text-[#ECA822] font-mono">00</div>
+        <div class="text-[10px] text-gray-500 uppercase tracking-wider mt-1">Days</div>
+      </div>
+      <div class="p-2 border border-[#1F2228] bg-black bg-opacity-40 rounded">
+        <div id="cd-hours" class="text-2xl md:text-4xl font-extrabold text-brandOrange font-mono">00</div>
+        <div class="text-[10px] text-gray-500 uppercase tracking-wider mt-1">Hours</div>
+      </div>
+      <div class="p-2 border border-[#1F2228] bg-black bg-opacity-40 rounded">
+        <div id="cd-minutes" class="text-2xl md:text-4xl font-extrabold text-brandGreen font-mono">00</div>
+        <div class="text-[10px] text-gray-500 uppercase tracking-wider mt-1">Mins</div>
+      </div>
+      <div class="p-2 border border-[#1F2228] bg-black bg-opacity-40 rounded">
+        <div id="cd-seconds" class="text-2xl md:text-4xl font-extrabold text-brandSky font-mono">00</div>
+        <div class="text-[10px] text-gray-500 uppercase tracking-wider mt-1">Secs</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="hero-tagline my-6 text-[#fff]">Accelerate <em>impact</em>, unlock <em>potential</em>.</p>
+
+  <div class="meta-strip max-w-[880px] border border-[#2A2F38] rounded-xl overflow-hidden bg-opacity-60 mb-8">
+    <div>
+      <div class="meta-label">When</div>
+      <div class="meta-val flex items-center gap-2 text-sm md:text-lg"><span class="dot"></span>Wed–Thu, Jul 29–30, 2026</div>
+    </div>
+    <div>
+      <div class="meta-label">Where</div>
+      <div class="meta-val flex items-center gap-2 text-sm md:text-lg"><span class="dot" style="background:var(--sky)"></span>Oakton HS · Vienna, VA</div>
+    </div>
+    <div>
+      <div class="meta-label">Who</div>
+      <div class="meta-val flex items-center gap-2 text-sm md:text-lg"><span class="dot" style="background:var(--green)"></span>FCPS staff + regional guests</div>
+    </div>
+  </div>
+
+  <div class="hero-cta-row flex gap-4 flex-wrap mt-8">
+    <button class="btn btn-primary" onclick="openRegisterModal()">Register now →</button>
+    <a class="btn btn-ghost" href="#agenda">View the agenda</a>
+  </div>
+
+  <!-- Orb Greeting Bubble -->
+  <div class="orb-quote flex items-start gap-5 mt-12 max-w-[620px]" onclick="toggleConcierge()">
+    <div class="orb cursor-pointer" aria-label="Open virtual concierge"></div>
+    <div class="orb-bubble cursor-pointer hover:border-brandGreen transition">
+      <div class="text-brandSky font-mono text-xs mb-1">ORB CONCIERGE v1.4 // ONLINE</div>
+      WELCOME, EDUCATOR. ASK ME ANYTHING ABOUT OUR SESSIONS, ACCESS PATHS, OR LOGISTICS. TAP ME TO START CHATTING.
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="py-24 px-6 md:px-12 border-t border-[#1F2228]">
+  <div class="inner max-w-[1280px] mx-auto">
+    <div class="eyebrow">What is Accelerate 2026</div>
+    <h2 class="section-title text-3xl md:text-5xl font-extrabold text-[#fff]">Two days. One thousand educators. A practical leap forward with AI.</h2>
+    <p class="lede text-lg md:text-xl text-gray-300 leading-relaxed max-w-[820px]">
+      Accelerate 2026 is FCPS DIT's largest professional learning event of the year, bringing together teachers, principals, instructional specialists, communicators, and operations leaders from Fairfax County plus regional guests from Loudoun and Montgomery counties. The Symposium opens the conference with keynotes, panels, and student voices. The Practicum closes it with hands-on, audience-specific learning designed to move ideas into action the moment you return to your building.
+    </p>
+  </div>
+</section>
+
+<!-- WHY ATTEND -->
+<section id="why" class="py-24 px-6 md:px-12 bg-black bg-opacity-40">
+  <div class="inner max-w-[1280px] mx-auto">
+    <div class="eyebrow">Why attend</div>
+    <h2 class="section-title text-3xl md:text-5xl font-extrabold text-[#fff]">Walk in curious. Walk out ready.</h2>
+
+    <div class="why-grid grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+      <div class="terminal" style="--c: var(--orange)">
+        <div class="term-tag">01 · Practical, not theoretical</div>
+        <h3>From ideas to action, faster</h3>
+        <p>Every Practicum session is built around real classroom, leadership, and operational workflows. You leave with something you can use Monday morning.</p>
+      </div>
+
+      <div class="terminal" style="--c: var(--sky)">
+        <div class="term-tag">02 · Built for your role</div>
+        <h3>Six audience pods, one event</h3>
+        <p>Teachers, principals and leadership, communications, TSSpecs, instructional specialists, and central operations each have a dedicated full-day learning track on Day 2.</p>
+      </div>
+
+      <div class="terminal" style="--c: var(--amber)">
+        <div class="term-tag">03 · Voices that move us</div>
+        <h3>Keynotes, panels, and students</h3>
+        <p>Hear from researchers and award-winning teachers on Day 1, plus a student debate on the main stage where the people most affected by AI in classrooms tell us what they actually think.</p>
+      </div>
+
+      <div class="terminal" style="--c: var(--green)">
+        <div class="term-tag">04 · Critical and confident</div>
+        <h3>Use AI well, question it well</h3>
+        <p>Sessions on cognitive offloading, verification, and ethical use sit beside sessions on lesson design and time savings. We accelerate impact with eyes open.</p>
+      </div>
+
+      <div class="terminal" style="--c: var(--teal)">
+        <div class="term-tag">05 · Connections that last</div>
+        <h3>Your network, in one room</h3>
+        <p>Application Hall runs both days. Find peers across schools and offices, talk to industry partners, and explore what teams across FCPS are actually building.</p>
+      </div>
+
+      <div class="terminal" style="--c: var(--pink)">
+        <div class="term-tag">06 · PD that counts</div>
+        <h3>Recertification points, easy check-in</h3>
+        <p>Earn PD credit through a simple QR-code scan at each session. No pre-registration per session. Choose your day as it unfolds.</p>
+      </div>
+    </div>
+
+    <!-- PULL QUOTE -->
+    <div class="quote mt-20 mx-auto">
+      <blockquote>
+        Good teaching is still good teaching. AI just changes the tools.
+      </blockquote>
+      <cite>— Casey Cuny, 2024 California Teacher of the Year · Teachers Pod Anchor, Day 2</cite>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="py-24 px-6 md:px-12 border-t border-[#1F2228]">
+  <div class="inner max-w-[1280px] mx-auto">
+    <div class="eyebrow">How the two days work</div>
+    <h2 class="section-title text-3xl md:text-5xl font-extrabold text-[#fff]">Day 1 lifts the horizon. Day 2 puts tools in your hands.</h2>
+
+    <div class="steps grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+      <div class="step step-1">
+        <div class="badge">01</div>
+        <h4>The Symposium · Day 1</h4>
+        <p>Keynotes, three moderated panels (Tech and Industry Leaders, Parent Perspectives, Teacher Voices), and a student debate on the main stage. Application Hall stays open all day for hands-on exploration between sessions.</p>
+      </div>
+      <div class="step step-2">
+        <div class="badge">02</div>
+        <h4>The Practicum · Day 2</h4>
+        <p>Six audience-based pods, each running a full 9 AM to 3 PM arc from 101 through 401. Pods are self-contained and color-coded for wayfinding. Move freely between them — selection is self-directed, not locked.</p>
+      </div>
+      <div class="step step-3">
+        <div class="badge">03</div>
+        <h4>Back at your building</h4>
+        <p>Take your pod's working artifacts and your scanned PD credits back to school. Resources stay live at ai.fcps.edu/Accelerate2026, with a post-conference highlight reel and session recap published after the event.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDA WITH FILTERING -->
+<section id="agenda" class="py-24 px-6 md:px-12 bg-[#0F1115] border-t border-b border-[#1F2228]">
+  <div class="inner max-w-[1280px] mx-auto">
+    <div class="eyebrow">Agenda</div>
+    <h2 class="section-title text-3xl md:text-5xl font-extrabold text-[#fff]">A two-day arc, built to move.</h2>
+    <p class="lede text-gray-300">Times below are tentative and subject to refinement as speakers and session leads confirm. The Practicum on Day 2 runs in parallel pods; the view below is the shared shape of the day.</p>
+
+    <div class="agenda-wrap mt-12">
+      <!-- Day Switcher Tabs -->
+      <div class="day-tabs flex gap-3 mb-12 flex-wrap">
+        <button class="day-tab active" data-day="d1">Day 1 · The Symposium · Jul 29</button>
+        <button class="day-tab" data-day="d2">Day 2 · The Practicum · Jul 30</button>
+      </div>
+
+      <!-- Day 1 Panel -->
+      <div id="d1" class="day-panel active">
+        <div class="day-heading text-2xl font-bold mb-1">The Symposium</div>
+        <div class="day-meta font-mono text-sm text-[#9AA0A6] mb-8">Wednesday · July 29, 2026 · Auditorium 1700 + Application Hall</div>
+
+        <div class="timeline border-l border-gray-700 pl-6 space-y-8">
+          <div class="ev muted" data-track="all">
+            <div class="time">7:30 – 8:30 AM</div>
+            <div class="body"><h6>Check-in and breakfast</h6><p>QR scan-in. Coffee, light breakfast, and lobby networking. Application Hall opens.</p></div>
+            <div class="tag">Arrival</div>
+          </div>
+          <div class="ev orange" data-track="all">
+            <div class="time">8:30 – 9:00 AM</div>
+            <div class="body"><h6>Opening and welcome</h6><p>MC Gautam Sethi, CITO, opens the conference. Superintendent's remarks.</p></div>
+            <div class="tag">Mainstage</div>
+          </div>
+          <div class="ev amber" data-track="all">
+            <div class="time">9:00 – 10:00 AM</div>
+            <div class="body"><h6>Morning keynote</h6><p>The bigger picture: where AI in K–12 is going, what it's already doing, and what it asks of educators.</p></div>
+            <div class="tag">Keynote</div>
+          </div>
+          <div class="ev sky" data-track="all">
+            <div class="time">10:15 – 11:15 AM</div>
+            <div class="body"><h6>Panel · Tech and Industry Leaders</h6><p>Moderated by Gautam Sethi. The view from outside the schoolhouse.</p></div>
+            <div class="tag">Panel</div>
+          </div>
+          <div class="ev muted" data-track="all">
+            <div class="time">11:15 AM – 12:30 PM</div>
+            <div class="body"><h6>Lunch and Application Hall</h6><p>Walk the Hall, meet partners, swap notes.</p></div>
+            <div class="tag">Break</div>
+          </div>
+          <div class="ev green" data-track="all">
+            <div class="time">12:30 – 1:30 PM</div>
+            <div class="body"><h6>Panel · Parent Perspectives</h6><p>Moderated by Gautam Sethi. What families want us to know.</p></div>
+            <div class="tag">Panel</div>
+          </div>
+          <div class="ev orange" data-track="all">
+            <div class="time">2:00 – 3:00 PM</div>
+            <div class="body"><h6>Student Debate · Mainstage</h6><p>FCPS students argue both sides of AI in their classrooms. Auditorium 1700.</p></div>
+            <div class="tag">Mainstage</div>
+          </div>
+          <div class="ev teal" data-track="all">
+            <div class="time">3:15 – 4:15 PM</div>
+            <div class="body"><h6>Panel · Teacher Voices</h6><p>Moderated by Gautam Sethi. Practitioners on what's actually working.</p></div>
+            <div class="tag">Panel</div>
+          </div>
+          <div class="ev amber" data-track="all">
+            <div class="time">4:15 – 4:45 PM</div>
+            <div class="body"><h6>Day 1 close</h6><p>Reflection, what to expect on Day 2, and a glimpse of the pods.</p></div>
+            <div class="tag">Mainstage</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 2 Panel with Live Filter Feature -->
+      <div id="d2" class="day-panel">
+        <div class="day-heading text-2xl font-bold mb-1">The Practicum</div>
+        <div class="day-meta font-mono text-sm text-[#9AA0A6] mb-4">Thursday · July 30, 2026 · Six audience pods running in parallel</div>
+        
+        <!-- Live Filter Buttons -->
+        <div class="mb-8 p-4 bg-black bg-opacity-30 border border-[#2A2F38] rounded-lg">
+          <div class="text-xs text-[#9AA0A6] font-mono tracking-wider uppercase mb-3">Filter Practicum Workflows by Pod Tracker:</div>
+          <div class="flex flex-wrap gap-2">
+            <button class="filter-chip active" onclick="filterDay2('all', this)">All Sessions</button>
+            <button class="filter-chip hover:text-brandOrange" onclick="filterDay2('teachers', this)">Teachers</button>
+            <button class="filter-chip hover:text-brandSky" onclick="filterDay2('leadership', this)">Principals &amp; Leadership</button>
+            <button class="filter-chip hover:text-brandAmber" onclick="filterDay2('comms', this)">Communications</button>
+            <button class="filter-chip hover:text-brandTeal" onclick="filterDay2('tsspecs', this)">TSSpecs</button>
+            <button class="filter-chip hover:text-brandGreen" onclick="filterDay2('coaches', this)">Instructional Coaches</button>
+            <button class="filter-chip hover:text-brandPink" onclick="filterDay2('ops', this)">Central Ops</button>
+          </div>
+        </div>
+
+        <div class="timeline border-l border-gray-700 pl-6 space-y-8">
+          <div class="ev muted" data-track="all">
+            <div class="time">8:00 – 9:00 AM</div>
+            <div class="body">
+              <h6>Coffee, check-in, find your pod</h6>
+              <p>Color-coded wayfinding. Application Hall reopens. SBTS Leveled Collaboration begins in Rooms 2203–2213.</p>
+            </div>
+            <div class="tag">Arrival</div>
+          </div>
+          <div class="ev orange" data-track="teachers,leadership,comms,tsspecs,coaches,ops">
+            <div class="time">9:00 – 10:15 AM</div>
+            <div class="body">
+              <h6>Pod 101 · Foundations</h6>
+              <p>Each pod opens with foundations tuned for its audience. Learn core workflows and interface capabilities designed for your role.</p>
+            </div>
+            <div class="tag">All Pods</div>
+          </div>
+          <div class="ev sky" data-track="teachers,leadership,comms,tsspecs,coaches,ops">
+            <div class="time">10:30 – 11:45 AM</div>
+            <div class="body">
+              <h6>Pod 201 · Applied workflows</h6>
+              <p>Move from concept to your own working template. (Special <strong>ClickUp PM Practicum</strong> runs 9 AM–12 PM in the Lecture Hall for Central Ops).</p>
+            </div>
+            <div class="tag">Applied Work</div>
+          </div>
+          <div class="ev muted" data-track="all">
+            <div class="time">11:45 AM – 1:00 PM</div>
+            <div class="body">
+              <h6>Lunch and Application Hall</h6>
+              <p>Cross-pod collaboration, vendor demos, and high-level networking.</p>
+            </div>
+            <div class="tag">Break</div>
+          </div>
+          <div class="ev green" data-track="teachers,leadership,coaches">
+            <div class="time">1:00 – 2:00 PM</div>
+            <div class="body">
+              <h6>Pod 301 · Deepen and refine</h6>
+              <p>Critical verification workflows, ethical guidelines, cognitive offloading mechanics, and validation practice.</p>
+            </div>
+            <div class="tag">Deepen</div>
+          </div>
+          <div class="ev amber" data-track="teachers,leadership,comms,tsspecs,coaches,ops">
+            <div class="time">2:15 – 3:00 PM</div>
+            <div class="body">
+              <h6>Pod 401 · Share and ship</h6>
+              <p>Show-and-tell session inside your color-coded pods. Review peer artifacts, secure final checklist validation, and download your credits.</p>
+            </div>
+            <div class="tag">Review</div>
+          </div>
+          <div class="ev orange" data-track="all">
+            <div class="time">3:15 – 4:00 PM</div>
+            <div class="body">
+              <h6>Closing Mainstage</h6>
+              <p>MC Gautam Sethi closes Accelerate 2026. Reflection, key takeaways, and system-wide rollouts for the coming year.</p>
+            </div>
+            <div class="tag">Mainstage</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAY 2 PODS -->
+<section id="pods" class="py-24 px-6 md:px-12">
+  <div class="inner max-w-[1280px] mx-auto">
+    <div class="eyebrow">Day 2 pods</div>
+    <h2 class="section-title text-3xl md:text-5xl font-extrabold text-[#fff]">Six audience pods. Pick the one that fits you. Move when you want to.</h2>
+    <p class="lede text-gray-300">Each pod is full-day, self-contained, and color-coded for wayfinding. Pod attendance is self-directed: your leader may guide your team, but selection is not rigid. You can attend any session, in any pod, at any time.</p>
+
+    <div class="pods grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+      <div class="pod orange" onclick="highlightWayfinder('Rooms 2203-2213', 'Teachers Pod')">
+        <div class="bar"></div>
+        <h4>Teachers</h4>
+        <div class="anchor">Anchor · Casey Cuny</div>
+        <p>Lesson design, classroom workflows, assessment support, and the practical art of using AI well with students.</p>
+        <span class="text-xs text-[#9AA0A6] font-mono mt-4 block">📍 Rooms 2203–2213</span>
+      </div>
+      <div class="pod blue" onclick="highlightWayfinder('Auditorium 1700', 'Principals Pod')">
+        <div class="bar"></div>
+        <h4>Principals and Leadership</h4>
+        <div class="anchor">Anchor · Dr. Jules White</div>
+        <p>Building-level strategy, faculty enablement, policy, and leading change without losing your people.</p>
+        <span class="text-xs text-[#9AA0A6] font-mono mt-4 block">📍 Auditorium 1700</span>
+      </div>
+      <div class="pod amber" onclick="highlightWayfinder('Main Lobby / Front Office', 'Communications Pod')">
+        <div class="bar"></div>
+        <h4>Communications</h4>
+        <div class="anchor">Leads · Mark Hoffman and Tomas Harmon</div>
+        <p>AI for school and division communications, from writing to media to family engagement.</p>
+        <span class="text-xs text-[#9AA0A6] font-mono mt-4 block">📍 Front Office Suite</span>
+      </div>
+      <div class="pod teal" onclick="highlightWayfinder('Rooms 2203-2213', 'TSSpecs Pod')">
+        <div class="bar"></div>
+        <h4>TSSpecs</h4>
+        <div class="anchor">Technology Support Specialists</div>
+        <p>Practical AI for the people who make the technology work day to day across our buildings.</p>
+        <span class="text-xs text-[#9AA0A6] font-mono mt-4 block">📍 Technology Lab A</span>
+      </div>
+      <div class="pod green" onclick="highlightWayfinder('Rooms 2203-2213', 'Instructional Pod')">
+        <div class="bar"></div>
+        <h4>Instructional Specialists</h4>
+        <div class="anchor">Coaches and content specialists</div>
+        <p>How AI shows up in coaching, curriculum, and instructional design across content areas.</p>
+        <span class="text-xs text-[#9AA0A6] font-mono mt-4 block">📍 Rooms 2210–2212</span>
+      </div>
+      <div class="pod pink" onclick="highlightWayfinder('Lecture Hall', 'Central Operations Pod')">
+        <div class="bar"></div>
+        <h4>Central Operations</h4>
+        <div class="anchor">Champion · Nardos</div>
+        <p>AI in the work of running a school division. Includes the ClickUp PM Practicum (separate invitation).</p>
+        <span class="text-xs text-[#9AA0A6] font-mono mt-4 block">📍 Lecture Hall</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPEAKERS -->
+<section id="speakers" class="py-24 px-6 md:px-12 bg-black bg-opacity-40 border-t border-b border-[#1F2228]">
+  <div class="inner max-w-[1280px] mx-auto">
+    <div class="eyebrow">Featured voices</div>
+    <h2 class="section-title text-3xl md:text-5xl font-extrabold text-[#fff]">A short list of the people you'll hear from.</h2>
+    <p class="lede text-gray-300">More confirmations rolling in through June. Subscribe to updates to be the first to hear.</p>
+
+    <div class="speakers grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+      <div class="speaker">
+        <div class="label">Keynote · Day 1</div>
+        <div class="body">
+          <h5>Dr. Michelle Reid</h5>
+          <div class="role"><strong>Division Superintendent</strong><br/>Fairfax County Public Schools</div>
+        </div>
+      </div>
+      <div class="speaker">
+        <div class="label">Host · MC · Both days</div>
+        <div class="body">
+          <h5>Gautam Sethi</h5>
+          <div class="role"><strong>Chief Information Technology Officer</strong><br/>Fairfax County Public Schools</div>
+        </div>
+      </div>
+      <div class="speaker">
+        <div class="label">Anchor · Teachers Pod</div>
+        <div class="body">
+          <h5>Casey Cuny</h5>
+          <div class="role"><strong>2024 California Teacher of the Year</strong><br/>Teachers Pod, Day 2</div>
+        </div>
+      </div>
+      <div class="speaker">
+        <div class="label">Anchor · Leadership Pod</div>
+        <div class="body">
+          <h5>Dr. Jules White</h5>
+          <div class="role"><strong>Vanderbilt University</strong><br/>Principals and Leadership Pod, Day 2</div>
+        </div>
+      </div>
+      <div class="speaker">
+        <div class="label">Mainstage Moderator</div>
+        <div class="body">
+          <h5>Dr. Anand Rao</h5>
+          <div class="role"><strong>University of Mary Washington</strong><br/>Day 1 Mainstage</div>
+        </div>
+      </div>
+      <div class="speaker">
+        <div class="label">Featured Session</div>
+        <div class="body">
+          <h5>Sam Canning-Kaplan</h5>
+          <div class="role"><strong>OpenAI · ChatGPT for Educators</strong><br/>Featured session, Day 2</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE WAYFINDER MAP & VENUE -->
+<section id="venue" class="py-24 px-6 md:px-12">
+  <div class="inner max-w-[1280px] mx-auto">
+    <div class="eyebrow">Wayfinding Layout &amp; Venue</div>
+    <h2 class="section-title text-3xl md:text-5xl font-extrabold text-[#fff]">Oakton High School · Map &amp; Logistics</h2>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-start">
+      
+      <!-- Interactive SVG School Floorplan -->
+      <div class="venue-card p-6">
+        <div class="flex items-center justify-between mb-4 pb-2 border-b border-[#2A2F38]">
+          <h4 class="text-lg font-mono text-brandSky tracking-wider flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-5 h-5 text-brandOrange"></i> OAKTON WAYFINDER GRID
+          </h4>
+          <span class="text-xs text-gray-500 font-mono">Select a room to locate pod track</span>
+        </div>
+        
+        <p class="text-sm text-gray-400 mb-6">Click/tap any labeled color-coded node below to locate the specific room within Oakton High School for your tracks.</p>
+
+        <!-- Dynamic Map Display Interface -->
+        <div class="bg-black bg-opacity-40 p-4 border border-[#1F2228] rounded mb-4 text-center">
+          <div class="text-[10px] uppercase font-mono tracking-widest text-[#9AA0A6]">Current Selection:</div>
+          <div id="selection-name" class="text-xl font-bold text-[#fff] mt-1">Select a space on the map</div>
+          <div id="selection-desc" class="text-xs text-brandSky font-mono mt-1">Day 1 Symposium &amp; Day 2 parallel sessions</div>
+        </div>
+
+        <!-- Visual Schematic -->
+        <div class="relative w-full overflow-hidden bg-[#0A0D12] rounded border border-[#1F2228] p-4 flex justify-center">
+          <svg viewBox="0 0 600 320" class="w-full max-w-[500px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Outlines / corridors -->
+            <rect x="20" y="20" width="560" height="280" rx="6" fill="#13171F" stroke="#2A2F38" stroke-width="2"/>
+            <path d="M 120 20 L 120 300 M 480 20 L 480 300 M 120 160 L 480 160" stroke="#1F2228" stroke-width="24" stroke-linecap="round"/>
+            <path d="M 120 160 L 480 160" stroke="#00AEE8" stroke-width="2" stroke-dasharray="4 4" opacity="0.4"/>
+
+            <!-- Main Entrance -->
+            <text x="300" y="310" fill="#ECA822" font-family="Share Tech Mono" font-size="12" text-anchor="middle" letter-spacing="1">▼ MAIN ENTRANCE (LOBBY)</text>
+            
+            <!-- Nodes (Auditorium, Lecture Hall, Cafeteria, Rooms) -->
+            <!-- Auditorium (Principals Track) -->
+            <g class="room-node" onclick="updateWayfinder('Auditorium 1700', 'Principals Pod / General Mainstage events (Day 1 Keynote & Panels)')">
+              <rect x="40" y="40" width="140" height="90" rx="4" fill="#E07A2A" fill-opacity="0.15" stroke="#E07A2A" stroke-width="1.5" />
+              <text x="110" y="85" fill="#FFF" font-family="Barlow" font-weight="bold" font-size="12" text-anchor="middle">Auditorium 1700</text>
+              <text x="110" y="102" fill="#E07A2A" font-family="Share Tech Mono" font-size="9" text-anchor="middle">[ Principals ]</text>
+            </g>
+
+            <!-- Main Lobby / Front Office (Comms Track) -->
+            <g class="room-node" onclick="updateWayfinder('Main Lobby / Front Office', 'Communications Pod (Day 2 workflows)')">
+              <rect x="200" y="220" width="200" height="60" rx="4" fill="#ECA822" fill-opacity="0.15" stroke="#ECA822" stroke-width="1.5" />
+              <text x="300" y="250" fill="#FFF" font-family="Barlow" font-weight="bold" font-size="12" text-anchor="middle">Main Lobby &amp; Admin</text>
+              <text x="300" y="265" fill="#ECA822" font-family="Share Tech Mono" font-size="9" text-anchor="middle">[ Communications ]</text>
+            </g>
+
+            <!-- Rooms 2203-2213 (Teachers / Coaches / TSSpecs) -->
+            <g class="room-node" onclick="updateWayfinder('Rooms 2203-2213', 'Teachers & Instructional Specialists Tracks, and SBTS Sessions')">
+              <rect x="200" y="40" width="200" height="90" rx="4" fill="#76B46E" fill-opacity="0.15" stroke="#76B46E" stroke-width="1.5" />
+              <text x="300" y="85" fill="#FFF" font-family="Barlow" font-weight="bold" font-size="12" text-anchor="middle">Wing 2200 Classrooms</text>
+              <text x="300" y="102" fill="#76B46E" font-family="Share Tech Mono" font-size="9" text-anchor="middle">[ Teachers / Coaches / Tech ]</text>
+            </g>
+
+            <!-- Lecture Hall (Central Ops Track) -->
+            <g class="room-node" onclick="updateWayfinder('Lecture Hall', 'Central Operations Pod (ClickUp PM Practicum Sessions)')">
+              <rect x="420" y="40" width="140" height="90" rx="4" fill="#E58FB0" fill-opacity="0.15" stroke="#E58FB0" stroke-width="1.5" />
+              <text x="490" y="85" fill="#FFF" font-family="Barlow" font-weight="bold" font-size="12" text-anchor="middle">Lecture Hall</text>
+              <text x="490" y="102" fill="#E58FB0" font-family="Share Tech Mono" font-size="9" text-anchor="middle">[ Central Ops ]</text>
+            </g>
+
+            <!-- Cafeteria (Application Hall / Partners Hub) -->
+            <g class="room-node" onclick="updateWayfinder('Cafeteria', 'Application Hall (Partner Booths & Lunch Networking)')">
+              <rect x="420" y="160" width="140" height="120" rx="4" fill="#00AEE8" fill-opacity="0.15" stroke="#00AEE8" stroke-width="1.5" />
+              <text x="490" y="210" fill="#FFF" font-family="Barlow" font-weight="bold" font-size="12" text-anchor="middle">Cafeteria</text>
+              <text x="490" y="228" fill="#00AEE8" font-family="Share Tech Mono" font-size="9" text-anchor="middle">Application Hall</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Logistics Card -->
+      <div class="space-y-6">
+        <div class="venue-card">
+          <h4>Getting to Oakton</h4>
+          <div class="addr">2900 SUTTON RD, VIENNA, VA 22181</div>
+          <p>The venue is an active school during conference week. Parking is limited and shuttle service from nearby FCPS lots will be available both mornings and afternoons. The Vienna Metro station is a short ride away and is the easiest option for many attendees.</p>
+          <ul>
+            <li><b>Parking</b><span>Onsite plus shuttle service from designated FCPS overflow lots.</span></li>
+            <li><b>Metro</b><span>Vienna / Fairfax–GMU station, Orange Line.</span></li>
+            <li><b>Setup day</b><span>Tuesday, July 28. Committee and partners only.</span></li>
+          </ul>
+        </div>
+        
+        <div class="venue-card">
+          <h4>The fast facts</h4>
+          <p>Everything you need to know in one block.</p>
+          <ul>
+            <li><b>Dates</b><span>Wed–Thu, July 29–30, 2026</span></li>
+            <li><b>Audience</b><span>FCPS staff plus regional guests from Loudoun and Montgomery counties</span></li>
+            <li><b>Capacity</b><span>~1,000 attendees</span></li>
+            <li><b>PD credit</b><span>QR-code scan at each session you attend</span></li>
+            <li><b>Cost</b><span>Free for FCPS staff and invited regional guests</span></li>
+            <li><b>Website</b><span>ai.fcps.edu/Accelerate2026</span></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER CTA -->
+<section id="register" class="py-24 px-6 md:px-12 bg-black bg-opacity-40">
+  <div class="cta-band max-w-[1280px] mx-auto">
+    <h3>Ready to accelerate?</h3>
+    <p>Registration is open to FCPS staff and invited regional guests. It takes about three minutes. We'll send confirmation, calendar holds, and pre-conference resources as the date approaches.</p>
+    <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="openRegisterModal()">Register for Accelerate 2026 →</button>
+      <button class="btn btn-ghost" onclick="addToCalendarAction()">Add to calendar</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-12 px-6 md:px-12 bg-black">
+  <div class="inner max-w-[1280px] mx-auto flex flex-col sm:flex-row justify-between gap-6 items-center">
+    <div class="lineage text-center sm:text-left">
+      THE LINEAGE · <span>SPARK '22</span> → <span>IGNITE '23</span> → <span>VELOCITY '24</span> → <span>ACCELERATE '26</span>
+    </div>
+    <div class="meta text-center sm:text-right">
+      AI.FCPS.EDU/ACCELERATE2026 · PRODUCED BY DIT EVENTS
+    </div>
+  </div>
+</footer>
+
+<!-- ---------- FLOATING CHAT mascot TRIGGER ---------- -->
+<div class="fixed bottom-6 right-6 z-50 flex items-center gap-3">
+  <!-- Interactive custom pulsing toggle -->
+  <button onclick="toggleConcierge()" class="w-16 h-16 rounded-full bg-brandSky flex items-center justify-center text-black shadow-2xl hover:scale-110 active:scale-95 transition relative group" aria-label="Open Chat Concierge">
+    <!-- Pulse ring behind -->
+    <span class="absolute inset-0 rounded-full bg-brandSky opacity-30 animate-ping"></span>
+    <i data-lucide="message-square" class="w-7 h-7"></i>
+  </button>
+</div>
+
+<!-- AI CONCIERGE CHAT PANEL -->
+<div id="ai-chat" class="chat-panel">
+  <div class="chat-header flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-3 h-3 rounded-full bg-green-500 animate-pulse"></div>
+      <div class="font-mono text-sm tracking-wider text-brandSky">ORB EVENT CONCIERGE</div>
+    </div>
+    <button onclick="toggleConcierge()" class="text-gray-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+  </div>
+  
+  <div id="chat-box" class="chat-messages">
+    <!-- Greetings -->
+    <div class="msg msg-system">
+      <strong>Orb System:</strong> Welcome! I'm your interactive AI event assistant. I have all details regarding Accelerate 2026 schedule, parking, venues, and pods. Ask me anything!
+    </div>
+  </div>
+
+  <!-- Suggestion Chips -->
+  <div class="p-2 border-t border-[#1F2228] bg-black bg-opacity-60 flex gap-1.5 overflow-x-auto whitespace-nowrap">
+    <button onclick="chatPreset('Tell me about the Teachers Pod')" class="text-[10px] font-mono border border-gray-700 rounded-full px-2.5 py-1 text-gray-400 hover:border-brandOrange hover:text-white">Teachers Pod?</button>
+    <button onclick="chatPreset('Where can I park at Oakton?')" class="text-[10px] font-mono border border-gray-700 rounded-full px-2.5 py-1 text-gray-400 hover:border-brandOrange hover:text-white">Parking/Metro?</button>
+    <button onclick="chatPreset('Who is the keynote speaker?')" class="text-[10px] font-mono border border-gray-700 rounded-full px-2.5 py-1 text-gray-400 hover:border-brandOrange hover:text-white">Speakers?</button>
+  </div>
+
+  <div class="p-3 bg-brandBg2 border-t border-[#1F2228] flex gap-2">
+    <input id="user-input" type="text" placeholder="Ask a question..." class="flex-1 bg-black border border-gray-700 rounded px-3 py-2 text-sm text-white outline-none focus:border-brandSky" onkeydown="if(event.key === 'Enter') sendChatMessage()">
+    <button onclick="sendChatMessage()" class="bg-brandSky hover:bg-opacity-80 text-black px-4 py-2 rounded text-sm font-semibold"><i data-lucide="send" class="w-4 h-4"></i></button>
+  </div>
+</div>
+
+<!-- ---------- MODALS SYSTEM ---------- -->
+
+<!-- 1. REGISTRATION FORM MODAL -->
+<div id="register-modal" class="modal-overlay">
+  <div class="modal-content p-8 max-w-[500px]">
+    <button class="absolute top-4 right-4 text-gray-400 hover:text-white" onclick="closeModal('register-modal')">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    
+    <div class="text-center mb-6">
+      <div class="text-xs font-mono text-brandOrange uppercase tracking-widest mb-1">// SECURE_CHECK_IN</div>
+      <h3 class="text-2xl font-bold font-display text-white">CONFERENCE REGISTRATION</h3>
+      <p class="text-sm text-gray-400 mt-1">Acquire your Digital Pass &amp; Track Credentials</p>
+    </div>
+
+    <!-- Registration Form -->
+    <form id="reg-form" onsubmit="handleRegistration(event)" class="space-y-4">
+      <div>
+        <label class="block text-xs font-mono text-gray-400 uppercase mb-1">Full Name</label>
+        <input type="text" id="reg-name" required placeholder="Dr. Jane Doe" class="w-full bg-black border border-gray-700 rounded p-2.5 text-sm text-white focus:border-brandOrange outline-none">
+      </div>
+      <div>
+        <label class="block text-xs font-mono text-gray-400 uppercase mb-1">FCPS Email Address</label>
+        <input type="email" id="reg-email" required placeholder="jdoe@fcps.edu" class="w-full bg-black border border-gray-700 rounded p-2.5 text-sm text-white focus:border-brandOrange outline-none">
+      </div>
+      <div>
+        <label class="block text-xs font-mono text-gray-400 uppercase mb-1">School/Organization</label>
+        <input type="text" id="reg-school" required placeholder="Oakton High School" class="w-full bg-black border border-gray-700 rounded p-2.5 text-sm text-white focus:border-brandOrange outline-none">
+      </div>
+      <div>
+        <label class="block text-xs font-mono text-gray-400 uppercase mb-1">Target Practicum Pod Track (Day 2)</label>
+        <select id="reg-pod" class="w-full bg-black border border-gray-700 rounded p-2.5 text-sm text-white focus:border-brandOrange outline-none">
+          <option value="Teachers">Teachers Pod</option>
+          <option value="Principals and Leadership">Principals &amp; Leadership Pod</option>
+          <option value="Communications">Communications Pod</option>
+          <option value="TSSpecs">TSSpecs Pod</option>
+          <option value="Instructional Specialists">Instructional Specialists Pod</option>
+          <option value="Central Operations">Central Operations Pod</option>
+        </select>
+      </div>
+      
+      <div class="pt-2">
+        <button type="submit" class="w-full bg-brandOrange hover:bg-opacity-80 text-black py-3 rounded-full font-mono text-xs uppercase tracking-widest font-bold">
+          Generate Holographic Pass
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 2. DIGITAL BADGE SHOWCASE MODAL -->
+<div id="badge-modal" class="modal-overlay">
+  <div class="modal-content p-6 max-w-[420px]">
+    <button class="absolute top-4 right-4 text-gray-400 hover:text-white" onclick="closeModal('badge-modal')">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    
+    <div class="text-center mb-6">
+      <div class="text-xs font-mono text-[#76B46E] uppercase tracking-widest mb-1">// SYSTEM_PASS_VALIDATED</div>
+      <h3 class="text-xl font-bold font-display text-white">YOUR ACCELERATE '26 BADGE</h3>
+    </div>
+
+    <!-- The Pass Card Structure -->
+    <div id="printable-badge" class="badge-card border border-brandSky">
+      <div class="badge-hologram"></div>
+      
+      <!-- Top header line -->
+      <div class="flex justify-between items-start mb-6">
+        <div>
+          <div class="badge-header text-[#fff]">ACCELERATE</div>
+          <div class="text-[10px] font-mono tracking-[0.2em] text-brandSky">DIT CONFERENCE 2026</div>
+        </div>
+        <div class="text-right">
+          <div id="badge-code" class="text-xs font-mono text-brandOrange">#ACC-79401</div>
+          <div class="text-[8px] font-mono text-gray-500">SYSTEM ID</div>
+        </div>
+      </div>
+
+      <!-- User Information -->
+      <div class="mb-6 pt-4 border-t border-[#1F2228]">
+        <div id="badge-pod-label" class="inline-block text-[9px] font-mono uppercase tracking-widest bg-brandOrange text-black px-2 py-0.5 rounded mb-2">
+          TEACHER TRACK
+        </div>
+        <div id="badge-name" class="text-xl font-extrabold text-[#fff] tracking-wide">Dr. Jane Doe</div>
+        <div id="badge-role" class="text-xs text-gray-400 font-mono mt-0.5">Instructional Leader</div>
+        <div id="badge-org" class="text-xs text-gray-500 mt-1">Fairfax County Public Schools</div>
+      </div>
+
+      <!-- Barcode / QR Section -->
+      <div class="flex justify-between items-center border-t border-dashed border-[#2A2F38] pt-6">
+        <div>
+          <div class="text-[9px] font-mono text-gray-500 uppercase tracking-widest">ACCESS LEVEL</div>
+          <div class="text-xs font-bold text-[#fff] font-mono mt-0.5">FULL CONFERENCE PASS</div>
+          <div class="text-[9px] font-mono text-brandGreen mt-1">JULY 29-30 · OAKTON HS</div>
+        </div>
+        
+        <!-- Mock QR Code Generated inside clean SVG vectors -->
+        <svg class="w-16 h-16 border border-brandSky p-1 bg-black bg-opacity-80 rounded" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="100" fill="black"/>
+          <!-- Outlines of QR corners -->
+          <rect x="5" y="5" width="25" height="25" fill="none" stroke="white" stroke-width="4"/>
+          <rect x="12" y="12" width="11" height="11" fill="white"/>
+          <rect x="70" y="5" width="25" height="25" fill="none" stroke="white" stroke-width="4"/>
+          <rect x="77" y="12" width="11" height="11" fill="white"/>
+          <rect x="5" y="70" width="25" height="25" fill="none" stroke="white" stroke-width="4"/>
+          <rect x="12" y="77" width="11" height="11" fill="white"/>
+          <!-- Random mock code matrices -->
+          <rect x="40" y="5" width="8" height="8" fill="white"/>
+          <rect x="55" y="5" width="8" height="8" fill="white"/>
+          <rect x="45" y="20" width="15" height="8" fill="white"/>
+          <rect x="5" y="45" width="8" height="15" fill="white"/>
+          <rect x="25" y="45" width="12" height="8" fill="white"/>
+          <rect x="40" y="40" width="20" height="20" fill="white"/>
+          <rect x="75" y="45" width="15" height="8" fill="white"/>
+          <rect x="70" y="65" width="8" height="15" fill="white"/>
+          <rect x="40" y="75" width="15" height="12" fill="white"/>
+          <rect x="85" y="80" width="10" height="15" fill="white"/>
+        </svg>
+      </div>
+
+    </div>
+
+    <!-- Options row -->
+    <div class="mt-6 flex gap-3">
+      <button onclick="downloadBadge()" class="flex-1 bg-brandSky hover:bg-opacity-80 text-black py-2.5 rounded-full font-mono text-xs uppercase tracking-widest font-bold">
+        Download Pass
+      </button>
+      <button onclick="closeModal('badge-modal')" class="flex-1 border border-gray-700 hover:border-white py-2.5 rounded-full font-mono text-xs uppercase tracking-widest text-[#fff]">
+        Done
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Dynamic Live Countdown System
+  const conferenceDate = new Date("July 29, 2026 08:30:00").getTime();
+  
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = conferenceDate - now;
+    
+    if (distance < 0) {
+      document.getElementById("cd-days").innerHTML = "00";
+      document.getElementById("cd-hours").innerHTML = "00";
+      document.getElementById("cd-minutes").innerHTML = "00";
+      document.getElementById("cd-seconds").innerHTML = "00";
+      return;
+    }
+    
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    
+    document.getElementById("cd-days").textContent = days.toString().padStart(2, '0');
+    document.getElementById("cd-hours").textContent = hours.toString().padStart(2, '0');
+    document.getElementById("cd-minutes").textContent = minutes.toString().padStart(2, '0');
+    document.getElementById("cd-seconds").textContent = seconds.toString().padStart(2, '0');
+  }
+  
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // Day timeline tabs
+  const tabs = document.querySelectorAll('.day-tab');
+  const panels = document.querySelectorAll('.day-panel');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    panels.forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.day).classList.add('active');
+  }));
+
+  // Dynamic Wayfinding interactive system
+  function updateWayfinder(space, desc) {
+    document.getElementById("selection-name").innerText = space;
+    document.getElementById("selection-desc").innerText = desc;
+  }
+
+  function highlightWayfinder(roomName, desc) {
+    // Automatically focuses page view onto the layout schematic & triggers dynamic text update
+    const element = document.getElementById("venue");
+    if(element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start'});
+    }
+    updateWayfinder(roomName, desc);
+  }
+
+  // Interactive Live Filtering Day 2 Agenda
+  function filterDay2(track, btn) {
+    // Reset active filters
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    
+    const events = document.querySelectorAll('#d2 .ev');
+    events.forEach(ev => {
+      const tracks = ev.getAttribute('data-track');
+      if (track === 'all' || tracks === 'all' || tracks.includes(track)) {
+        ev.classList.remove('hidden-event');
+      } else {
+        ev.classList.add('hidden-event');
+      }
+    });
+  }
+
+  // Visual Concierge Panel toggles
+  function toggleConcierge() {
+    const chat = document.getElementById("ai-chat");
+    chat.classList.toggle("open");
+  }
+
+  // Preset chatbot suggestions
+  function chatPreset(messageText) {
+    document.getElementById("user-input").value = messageText;
+    sendChatMessage();
+  }
+
+  // Modal actions
+  function openRegisterModal() {
+    document.getElementById("register-modal").classList.add("open");
+  }
+
+  function closeModal(modalId) {
+    document.getElementById(modalId).classList.remove("open");
+  }
+
+  function handleRegistration(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById("reg-name").value;
+    const org = document.getElementById("reg-school").value;
+    const pod = document.getElementById("reg-pod").value;
+    
+    // Assign mock data into badge modal
+    document.getElementById("badge-name").innerText = name;
+    document.getElementById("badge-org").innerText = org;
+    document.getElementById("badge-role").innerText = pod + " Attendee";
+    document.getElementById("badge-pod-label").innerText = pod.toUpperCase() + " TRACK";
+    
+    // Customize design color depending on selection
+    const badgeCard = document.getElementById("printable-badge");
+    const podLabel = document.getElementById("badge-pod-label");
+    
+    // Reset classes
+    badgeCard.style.borderColor = "var(--line-2)";
+    podLabel.style.background = "var(--orange)";
+    podLabel.style.color = "#000";
+    
+    if (pod.includes("Teachers")) {
+      badgeCard.style.borderColor = "var(--orange)";
+      podLabel.style.background = "var(--orange)";
+    } else if (pod.includes("Leadership")) {
+      badgeCard.style.borderColor = "var(--sky)";
+      podLabel.style.background = "var(--sky)";
+    } else if (pod.includes("Communications")) {
+      badgeCard.style.borderColor = "var(--amber)";
+      podLabel.style.background = "var(--amber)";
+    } else if (pod.includes("TSSpecs")) {
+      badgeCard.style.borderColor = "var(--teal)";
+      podLabel.style.background = "var(--teal)";
+    } else if (pod.includes("Instructional")) {
+      badgeCard.style.borderColor = "var(--green)";
+      podLabel.style.background = "var(--green)";
+    } else if (pod.includes("Operations")) {
+      badgeCard.style.borderColor = "var(--pink)";
+      podLabel.style.background = "var(--pink)";
+    }
+    
+    // Generate randomized confirmation key
+    const mockId = Math.floor(10000 + Math.random() * 90000);
+    document.getElementById("badge-code").innerText = `#ACC-${mockId}`;
+    
+    closeModal("register-modal");
+    document.getElementById("badge-modal").classList.add("open");
+  }
+
+  // HTML5 Canvas Printable Badge Generator Tool
+  function downloadBadge() {
+    const name = document.getElementById("badge-name").innerText;
+    const org = document.getElementById("badge-org").innerText;
+    const role = document.getElementById("badge-role").innerText;
+    const track = document.getElementById("badge-pod-label").innerText;
+    const mockCode = document.getElementById("badge-code").innerText;
+
+    // Create a robust offline canvas rendering
+    const canvas = document.createElement("canvas");
+    canvas.width = 400;
+    canvas.height = 600;
+    const ctx = canvas.getContext("2d");
+
+    // Dark Background theme
+    ctx.fillStyle = "#12151B";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Frame border
+    ctx.strokeStyle = "#1F2228";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(0, 0, canvas.width, canvas.height);
+
+    // Dynamic accent gradient top
+    const gradient = ctx.createLinearGradient(0, 0, 400, 0);
+    gradient.addColorStop(0, '#E07A2A');
+    gradient.addColorStop(1, '#00AEE8');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, 15);
+
+    // Title Block
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "bold 24px 'Orbitron', sans-serif";
+    ctx.fillText("ACCELERATE '26", 30, 60);
+
+    ctx.fillStyle = "#9AA0A6";
+    ctx.font = "10px 'Share Tech Mono', monospace";
+    ctx.fillText("FCPS DIT CONFERENCE", 30, 80);
+
+    // Registration ID
+    ctx.fillStyle = "#E07A2A";
+    ctx.font = "bold 14px 'Share Tech Mono', monospace";
+    ctx.fillText(mockCode, 280, 60);
+
+    // Horizontal separator
+    ctx.strokeStyle = "#1F2228";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(30, 110);
+    ctx.lineTo(370, 110);
+    ctx.stroke();
+
+    // User Track Banner
+    ctx.fillStyle = "#ECA822";
+    ctx.fillRect(30, 140, 340, 25);
+    ctx.fillStyle = "#000000";
+    ctx.font = "bold 11px 'Share Tech Mono', monospace";
+    ctx.fillText(track, 40, 157);
+
+    // User Details
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "bold 26px 'Barlow', sans-serif";
+    ctx.fillText(name, 30, 210);
+
+    ctx.fillStyle = "#9AA0A6";
+    ctx.font = "14px 'Barlow', sans-serif";
+    ctx.fillText(role, 30, 235);
+
+    ctx.fillStyle = "#555A60";
+    ctx.font = "12px 'Barlow', sans-serif";
+    ctx.fillText(org, 30, 255);
+
+    // Access Tier
+    ctx.fillStyle = "#E5E7EB";
+    ctx.font = "bold 13px 'Share Tech Mono', monospace";
+    ctx.fillText("ACCESS LEVEL: FULL CONFERENCE PASS", 30, 310);
+
+    // Dates
+    ctx.fillStyle = "#76B46E";
+    ctx.font = "11px 'Share Tech Mono', monospace";
+    ctx.fillText("JULY 29-30, 2026 · OAKTON HIGH SCHOOL", 30, 335);
+
+    // Mock code blocks representing QR grid
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(150, 420, 100, 100);
+    ctx.fillStyle = "#000000";
+    // Construct fake QR cubes
+    ctx.fillRect(155, 425, 30, 30);
+    ctx.fillRect(215, 425, 30, 30);
+    ctx.fillRect(155, 485, 30, 30);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(165, 435, 10, 10);
+    ctx.fillRect(225, 435, 10, 10);
+    ctx.fillRect(165, 495, 10, 10);
+
+    // Trigger local download
+    const link = document.createElement("a");
+    link.download = `Accelerate2026_Badge_${name.replace(/\s+/g, '_')}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  }
+
+  // Calendar save confirmation
+  function addToCalendarAction() {
+    alert("Calendar Event Scheduled: July 29-30, 2026 @ Oakton High School. Check-in commences at 7:30 AM.");
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        const el = document.querySelector(id);
+        if (el) { e.preventDefault(); el.scrollIntoView({ behavior:'smooth', block:'start' }); }
+      }
+    });
+  });
+
+  // Reveal scroll observer
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('section .inner > *, .hero > *').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+
+  // Initialize Lucide Icons
+  lucide.createIcons();
+</script>
+
+<!-- ---------- GEMINI INTELLIGENT EVENT ASSISTANT v2.5 ---------- -->
+<script>
+  // Global API Environment setup
+  const apiKey = ""; // Runtime automatically provisions key
+  
+  // Custom exponential backoff fetch execution with robust retry parameters
+  async function fetchWithRetry(url, options, maxRetries = 5) {
+    let delay = 1000;
+    for (let attempt = 0; attempt < maxRetries; attempt++) {
+      try {
+        const response = await fetch(url, options);
+        if (response.ok) {
+          return await response.json();
+        }
+      } catch (error) {
+        // Soft fail catch
+      }
+      // Wait before trying next iteration
+      await new Promise(resolve => setTimeout(resolve, delay));
+      delay *= 2; // Exponential Backoff step
+    }
+    throw new Error("Unable to establish communication link with event database after 5 attempts.");
+  }
+
+  // Core messaging handling
+  async function sendChatMessage() {
+    const inputEl = document.getElementById("user-input");
+    const chatBox = document.getElementById("chat-box");
+    const userText = inputEl.value.trim();
+    if (!userText) return;
+
+    // Append user input to local conversation view window
+    const userDiv = document.createElement("div");
+    userDiv.className = "msg msg-user animate-pulse";
+    userDiv.innerText = userText;
+    chatBox.appendChild(userDiv);
+    inputEl.value = "";
+    
+    // Auto-scroll box view down
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // Loading Indicator AI bubble state
+    const loaderDiv = document.createElement("div");
+    loaderDiv.className = "msg msg-ai font-mono text-xs text-brandSky animate-pulse";
+    loaderDiv.innerHTML = "<span class='flex items-center gap-1.5'><i class='w-4 h-4 animate-spin' data-lucide='loader-2'></i> PROCESSING_QUERY...</span>";
+    chatBox.appendChild(loaderDiv);
+    chatBox.scrollTop = chatBox.scrollHeight;
+    lucide.createIcons();
+
+    // Event system context instruction database
+    const systemPrompt = `You are "Orb", the cybernetic virtual concierge for Accelerate 2026, an FCPS Department of Information Technology conference held on July 29-30, 2026 at Oakton High School, Vienna, VA.
+You are enthusiastic, helpful, futuristic, and friendly. Answer any questions about the event using these facts:
+- Dates: Wednesday July 29 & Thursday July 30, 2026.
+- Location: Oakton High School (2900 Sutton Rd, Vienna, VA 22181). Parking is limited; suggest taking the Vienna Metro (Orange Line) or using shuttle services from nearby FCPS overflow lots.
+- Day 1: The Symposium (Keynotes, student debates, tech leader panels, parent perspective panels, teacher panels). Application Hall is open all day.
+- Day 2: The Practicum (Parallel tracks from 9 AM to 3 PM for 6 pods: Teachers, Principals & Leadership, Communications, TSSpecs, Instructional Specialists, Central Operations). There's also a special ClickUp Project Management practicum in the Lecture Hall from 9 AM to 12 PM (separate invitation, capped at 75).
+- PD Credits: Scan QR codes at each session to claim professional development credit.
+- Featured Speakers: Dr. Michelle Reid (Superintendent), Gautam Sethi (CITO & host/MC), Casey Cuny (2024 California Teacher of the Year), Dr. Jules White (Vanderbilt University), Dr. Anand Rao (Mary Washington), Sam Canning-Kaplan (OpenAI).
+Keep answers clear, concise, and structured. Encourage them to register if they haven't already!`;
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+    const payload = {
+      contents: [{ parts: [{ text: userText }] }],
+      systemInstruction: { parts: [{ text: systemPrompt }] }
+    };
+
+    try {
+      const data = await fetchWithRetry(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      // Clear processing placeholder animation bubble
+      chatBox.removeChild(loaderDiv);
+
+      const responseText = data.candidates?.[0]?.content?.parts?.[0]?.text || "No response received. Command system is currently idle.";
+      
+      const aiDiv = document.createElement("div");
+      aiDiv.className = "msg msg-ai";
+      // Sanitize simple styling patterns
+      aiDiv.innerHTML = `<strong>Orb Assistant:</strong><br/>${responseText.replace(/\n/g, '<br/>')}`;
+      chatBox.appendChild(aiDiv);
+
+    } catch (error) {
+      chatBox.removeChild(loaderDiv);
+      const errDiv = document.createElement("div");
+      errDiv.className = "msg msg-system text-red-400";
+      errDiv.innerHTML = `<strong>Error Connection Status:</strong> System timeout. Check network status and retry.`;
+      chatBox.appendChild(errDiv);
+    }
+    
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+</script>
+
+</body>
+</html>
